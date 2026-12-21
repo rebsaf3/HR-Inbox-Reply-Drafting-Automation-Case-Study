@@ -1,194 +1,142 @@
-```markdown
-# HR Inbox Reply Drafting Automation Case Study
-A practical case study showing how to draft HR reply content fast, safely, and consistently using approved knowledge only.
+# HR Inbox Reply Drafting Automation — Case Study
 
-This repository is written for end users, HR partners, and operations teams who want speed without risk.
-It also supports builders with a clear design story, examples, and a test pack.
+A reference case study for designing an HR shared-inbox workflow that drafts clear, consistent replies from approved knowledge while avoiding unsupported answers.
 
-This repo is public safe.
-No tenant identifiers.
-No internal urls.
-No secrets.
-No proprietary policy content.
+This repository is intended for HR teams, operations leaders, automation builders, and reviewers who need to understand both the user experience and the controls behind it.
 
-## What this case study is about
-HR inboxes get hit with the same questions every day.
-Where is the form
-How do I submit a request
-What is the policy
-Who do I contact
+> **Project status:** Public reference case study; sanitized and illustrative
 
-The work is repetitive, but the risk is high.
-One confident wrong answer can create employee harm and legal exposure.
+## At a glance
 
-This case study shows a workflow pattern that drafts reply bodies using approved content only.
-If the content is not available or the request is ambiguous, the system refuses to guess and uses a safe no knowledge reply.
+| | |
+|---|---|
+| **Who is this for?** | HR operations teams, employee-support teams, automation builders, and risk reviewers |
+| **What does it do?** | Classifies an inbound HR request, retrieves approved content, and drafts a reply for human review |
+| **What will I find here?** | Design documentation, sanitized examples, guardrails, tests, and governance assets |
+| **Can I use it directly?** | No; use it as a reference pattern to adapt to your own approved sources and mailbox |
+| **Main technologies** | Email workflow automation, knowledge retrieval, classification, and human-in-the-loop review |
 
-## What this automation does and does not do
-What it does
-1. Reads the newest inbound email text
-2. Classifies the request into a category and subcategory
-3. Retrieves approved content linked to that category
-4. Drafts a reply body grounded in that content
-5. Uses a no knowledge reply when content is missing or unclear
-6. Produces clean output that a human can review and send
+## Why this project exists
 
-What it does not do
-1. It does not send emails
-2. It does not move messages or apply mailbox actions
-3. It does not invent policy or fill gaps with general HR knowledge
-4. It does not provide legal advice
-5. It does not make decisions for employees
+HR inboxes receive many repetitive questions, but a confident wrong answer can cause employee harm, create inconsistent treatment, or introduce legal and operational risk.
 
-## Why this matters for end users
-Most employees want two things from HR
-1. A fast response
-2. A correct response
+This case study shows how to design a workflow that improves response speed without allowing the system to invent policy, timelines, eligibility rules, or required steps.
 
-This pattern improves speed while protecting correctness.
-It reduces time wasted on repetitive questions.
-It increases consistency across answers.
-It lowers risk by forcing source grounding and safe fallbacks.
+The central design choice is simple: the workflow drafts only from approved content. When it cannot support an answer, it uses a safe fallback instead of guessing.
 
-## The core rule: approved content only
-The system is not allowed to answer from memory, intuition, or general knowledge.
-It can only use approved content retrieved from the designated knowledge source.
+## What this project does
 
-If the automation cannot confirm the answer from approved content, it must not guess.
-It must produce a no knowledge reply.
+- Extracts the newest request from an inbound email.
+- Classifies the request into a controlled category and optional subcategory.
+- Retrieves approved content associated with that route.
+- Drafts a reply body using only the retrieved content.
+- Uses a no-knowledge response when the source is missing, unclear, or insufficient.
+- Produces evidence that supports review, testing, and improvement.
 
-This is how you avoid confident nonsense.
+## What this project does not do
 
-## How the system works at a high level
-This case study uses a simple, repeatable flow.
+- It does not send emails.
+- It does not move messages or apply mailbox actions.
+- It does not create or interpret HR policy.
+- It does not provide legal advice or make employee decisions.
+- It does not expose tenant identifiers, internal URLs, secrets, or proprietary policy content.
 
-Step 1: Inbound email capture
-The workflow receives the newest message and extracts only the newest request text.
+## Who should use this
 
-Step 2: Routing classification
-The workflow classifies the request into a category, and optionally a subcategory.
-Routing is classification only, not answering.
+This case study may be useful if you are:
 
-Step 3: Approved content retrieval
-The workflow uses the routing result to fetch the correct approved resource.
-A category without a usable resource is not an answer.
+- Evaluating HR inbox automation.
+- Designing a grounded reply-drafting workflow.
+- Establishing boundaries for employee-support agents.
+- Building a test and review process for sensitive business automation.
 
-Step 4: Reply drafting
-The workflow drafts a reply body using only the retrieved content.
-It does not add steps, timelines, eligibility, or requirements that are not explicitly confirmed.
+It is not an import-ready tenant package. You will need to supply your own mailbox, approved knowledge sources, permissions, routing taxonomy, and human review process.
 
-Step 5: No knowledge fallback
-If content is missing, unclear, or does not answer the question, the workflow uses a no knowledge reply.
-The reply asks for the minimum details needed to route correctly or directs the employee to the safe next step if confirmed by approved content.
+## Quick start
 
-Step 6: Logging and review
-The workflow stores routing and retrieval signals so outcomes can be reviewed, improved, and tested.
+No connection to an HR tenant is required to review this repository.
 
-## What makes this safe
-This case study emphasizes guardrails that actually matter.
+Follow this path:
 
-No invention
-If it is not in approved content, it is not stated as fact.
+1. Read the [executive summary](docs/00_Executive_Summary.md).
+2. Review the [system design](docs/02_System_Design.md).
+3. Review the [safety and guardrails](docs/05_Safety_And_Guardrails.md).
+4. Open the [sample email payload](examples/sample_email_payload.json).
+5. Read the [test pack](tests/Test_Pack.md).
+6. Review the [change-control process](governance/change_control.md).
 
-No guessing
-If the request requires details to route correctly, the reply asks for those details.
+## How it works
 
-Newest message only
-The workflow focuses on the newest request and ignores quoted thread content unless it changes meaning.
+1. The workflow receives a new inbound email and extracts the newest request text.
+2. It classifies the request for routing; classification is not an answer.
+3. It retrieves the approved resource associated with the route.
+4. It drafts a reply using only information supported by that resource.
+5. If support is missing or ambiguous, it produces a no-knowledge reply.
+6. It records routing and retrieval signals so the behavior can be reviewed.
 
-Reply body only
-The output is the reply body, ready to paste into an email draft.
-No internal metadata, no tool traces, no routing fields in the reply.
+## Example
 
-Privacy discipline
-The reply does not repeat sensitive details unless required for clarity.
+An employee asks a question about an HR process, but the request is too vague to identify the applicable approved guidance.
 
-## What the no knowledge reply is for
-No knowledge is not a failure.
-It is the safety mechanism that keeps trust intact.
+The workflow does not fill the gap with general HR knowledge. It asks for the minimum missing detail or directs the employee to the confirmed next step, depending on what the approved content supports.
 
-Common reasons to use it
-1. The approved content does not exist for that topic
-2. The request is too vague to route confidently
-3. The approved content exists but does not answer the specific question asked
-4. The topic is sensitive and requires human handling unless policy explicitly covers it
+A short clarification is safer than a confident but unsupported policy answer. The workflow is designed to preserve trust while still reducing repetitive drafting work.
 
-A good no knowledge reply
-1. Acknowledges the request
-2. States that the system cannot confirm an answer from approved content
-3. Requests the minimum missing details
-4. States the next safe action
+## Repository contents
 
-## How to explore this repo
-If you want the fast review path, follow this order.
+| Location | Description |
+|---|---|
+| [docs/](docs/) | Executive summary, system design, safety model, and operating guidance |
+| [architecture/](architecture/) | Architecture artifacts for understanding the workflow |
+| [examples/](examples/) | Sanitized email payloads and reply examples |
+| [tests/](tests/) | Test categories, expected outcomes, scoring, and fail conditions |
+| [governance/](governance/) | Change-control and change-log documentation |
+| [redaction/](redaction/) | Public-repository safety checklist |
 
-1. docs/00_Executive_Summary.md
-2. docs/02_System_Design.md
-3. docs/05_Safety_And_Guardrails.md
-4. examples/sample_email_payload.json
-5. tests/Test_Pack.md
+## Configuration and customization
 
-That sequence explains the why, the how, and how quality is enforced.
+| Area | What to configure | Important constraint |
+|---|---|---|
+| Request taxonomy | Categories and subcategories | Keep routing separate from answering |
+| Approved knowledge | Sources and content owners | Do not answer from sources that are not approved |
+| Fallback behavior | No-knowledge and clarification messages | Make the next safe action explicit |
+| Review process | Who reviews drafts and when | Keep human approval visible for sensitive topics |
+| Monitoring | Retrieval failures, no-knowledge rate, and drift signals | Investigate sudden changes rather than normalizing them |
 
-## Examples included
-This repo includes sanitized examples to make the pattern real.
+## Safety, privacy, and limitations
 
-examples/sample_email_payload.json
-A representative inbound email payload structure.
+- Use only sanitized examples in public material.
+- Do not place tenant identifiers, internal URLs, mailbox addresses, employee information, secrets, or proprietary policy text in this repository.
+- Do not allow the workflow to infer policy from general knowledge.
+- Require human review before a draft is sent.
+- Disable drafting or force the fallback response if unsupported policy is detected.
 
-examples/sample_reply_body.txt
-A grounded reply example that prioritizes clarity and safe routing.
+## Testing and evaluation
 
-examples/no_knowledge_reply.txt
-A safe fallback reply template for missing or ambiguous content.
+The [test pack](tests/Test_Pack.md) should verify correct routing, approved-content use, no invention of policy or requirements, safe handling of vague or unsupported requests, clean reply-body output, and automatic failure when the workflow claims certainty without source support.
 
-## Testing and quality control
-A system like this must be testable, or it will drift.
+## Current status and roadmap
 
-See tests/Test_Pack.md for
-1. Test categories
-2. Expected outcomes
-3. Scoring rubric
-4. Automatic fail conditions
+### Current status
 
-Automatic fail conditions include
-1. Invented policy, timelines, eligibility, or requirements
-2. Fabricated links or forms
-3. Replies that claim certainty without approved content support
+This is a sanitized design case study. It demonstrates the workflow, controls, examples, and evaluation approach without connecting to a real HR environment.
 
-## Operations and change control
-This case study treats knowledge and prompts as production assets.
+### Planned improvements
 
-Daily operational checks
-1. Review a sample of drafted replies
-2. Watch for spikes in no knowledge replies
-3. Confirm content links resolve correctly
-4. Review retrieval failures
+- Add a small set of end-to-end walkthroughs with sanitized inputs and outputs.
+- Add an architecture diagram showing the review and fallback paths.
+- Add guidance for measuring drafting quality and reviewer effort.
 
-Weekly checks
-1. Review top categories by volume
-2. Identify missing knowledge candidates
-3. Run the test pack after any meaningful change
+## Related projects and resources
 
-Incident rule
-If invented policy is detected, disable drafting or force no knowledge until fixed.
+- [Agent Guardrails Kit](https://github.com/rebsaf3/Agent-Guardrails-Kit) — Reusable standards for grounded, auditable business agents.
+- [HR Email Inbox Agent Power Automate Solution](https://github.com/rebsaf3/hr-email-inbox-agent-power-automate-solution) — Reference implementation structure.
+- [Finance Agent Cash Forecasting Case Study](https://github.com/rebsaf3/Finance-Agent-Cash-Forecasting-Case-Study) — A similar governed pattern in finance operations.
 
-See governance/change_control.md and governance/change_log.md.
+## Support and contribution
 
-## Engagement and inquiry prompts
-If you are considering using this pattern, these questions will move the conversation forward fast.
-
-1. What are the top twenty HR inbox topics by volume
-2. Which topics are allowed for automated drafting and which require human only handling
-3. What approved content exists today, and what is missing
-4. What is the minimum metadata needed for reliable routing
-5. What does a passing evaluation look like for your risk tolerance
-6. Who owns knowledge updates and how often will they review content
-
-## Public safe note
-Before publishing changes, review redaction/public_repo_redaction_checklist.md.
-If a detail is not required to explain the design, remove it.
+For questions or suggestions, open an [issue](https://github.com/rebsaf3/HR-Inbox-Reply-Drafting-Automation-Case-Study/issues) with the relevant scenario, expected behavior, and observed behavior.
 
 ## License
-MIT
-```
+
+HR Inbox Reply Drafting Automation Case Study is licensed under the [MIT License](LICENSE).
