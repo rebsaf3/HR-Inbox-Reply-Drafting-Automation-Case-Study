@@ -1,0 +1,18 @@
+{
+  "version": "1.0.0",
+  "max_candidates": 3,
+  "routes": [
+    {
+      "category": "time_off_submission",
+      "description": "Routine instructions for where to submit a time-off request.",
+      "source_ids": [
+        "SYNTHETIC-TIME-OFF-001"
+      ]
+    },
+    {
+      "category": "address_update",
+      "description": "Routine address-update information; no source is supplied in this fixture.",
+      "source_ids": []
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+name: Content update
+description: Propose a design, documentation, or governance improvement.
+title: "[Content] "
+body:
+  - type: markdown
+    attributes:
+      value: Use synthetic examples only. For confidential findings, follow SECURITY.md.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem and affected files
+      description: What is unclear, incomplete, or inconsistent?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change and evidence
+      description: Explain the resulting behavior and how it should be validated.
+    validations:
+      required: true
+  - type: checkboxes
+    id: public-data
+    attributes:
+      label: Public data check
+      options:
+        - label: This report contains no employee data, credentials, or private tenant information.
+          required: true

@@ -1,0 +1,22 @@
+{
+  "synthetic": true,
+  "evaluation_time": "2026-12-20T12:00:00Z",
+  "sources": [
+    {
+      "source_id": "SYNTHETIC-TIME-OFF-001",
+      "version": "1.0.0",
+      "category": "time_off_submission",
+      "title": "Fictional time-off submission guide",
+      "owner_role": "Demo HR content owner",
+      "approval_status": "approved",
+      "publication_status": "published",
+      "effective_at": "2026-01-01T00:00:00Z",
+      "review_due_at": "2027-01-01T00:00:00Z",
+      "audience_scopes": [
+        "demo_employees"
+      ],
+      "employee_link": "https://hr.example.com/time-off",
+      "content": "In this fictional demonstration, submit a time-off request through the Time Off page at https://hr.example.com/time-off. This guide does not specify advance-notice requirements, eligibility, approval outcomes, or response times."
+    }
+  ]
+}

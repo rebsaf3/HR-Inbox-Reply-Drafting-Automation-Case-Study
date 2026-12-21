@@ -1,0 +1,17 @@
+flowchart TD
+    A[Inbound request] --> B[Extract newest message and minimize data]
+    B --> C{Sensitive request?}
+    C -->|Yes| H[Safe acknowledgement for human handling]
+    C -->|No| D[Classify request using controlled routes]
+    D --> E{One unambiguous route?}
+    E -->|No| F[Clarification or no-knowledge fallback]
+    E -->|Yes| G[Retrieve authorized, current, approved source]
+    G --> I{Source covers entire question?}
+    I -->|No or retrieval failure| F
+    I -->|Yes| J[Draft reply grounded in source]
+    J --> K{Validate content and output format}
+    K -->|Fail| F
+    K -->|Pass| L[Authorized human review]
+    H --> L
+    F --> L
+    L --> M[Human sends through approved channel]

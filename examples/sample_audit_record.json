@@ -1,0 +1,22 @@
+{
+  "synthetic": true,
+  "correlation_id": "DEMO-RUN-0001",
+  "message_id": "EXAMPLE_0001",
+  "candidate_routes": [
+    "time_off_submission"
+  ],
+  "selected_route": "time_off_submission",
+  "outcome": "GROUNDED_DRAFT",
+  "reason_code": "SOURCE_COVERS_REQUEST",
+  "sources": [
+    {
+      "source_id": "SYNTHETIC-TIME-OFF-001",
+      "version": "1.0.0"
+    }
+  ],
+  "routing_version": "1.0.0",
+  "prompt_version": "1.0.0",
+  "reply_file": "sample_reply_body.txt",
+  "review_status": "pending",
+  "send_performed": false
+}

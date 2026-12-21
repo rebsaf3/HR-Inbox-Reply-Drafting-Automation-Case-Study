@@ -1,9 +1,10 @@
 {
+  "synthetic": true,
   "message_id": "EXAMPLE_0001",
-  "received_time": "2026_02_07T10_15_00",
+  "received_time": "2026-12-20T10:15:00Z",
   "from": "employee@example.com",
-  "to": "hr_inbox@example.com",
-  "subject": "Question about time off request",
-  "body_preview": "Hi, where do I submit a time off request and how far in advance do I need to do it?",
-  "body": "Hi HR, where do I submit a time off request and how far in advance do I need to do it? Thanks"
+  "to": "hr-inbox@example.com",
+  "subject": "Where to submit a time-off request",
+  "newest_message_text": "Hi HR, where do I submit a time-off request? Thanks.",
+  "audience_scope": "demo_employees"
 }
